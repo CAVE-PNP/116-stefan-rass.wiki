@@ -3,9 +3,9 @@
 Author: Stefan Rass  
 Title: On the Existence of Weak One-Way Functions
 
-The paper is available as preprint [1609.01575](https://arxiv.org/abs/1609.01575) on `arXiv.org`.
+The paper is available as preprint [arxiv:1609.01575](https://arxiv.org/abs/1609.01575).
 Currently, the discussion addresses [version 3](https://arxiv.org/abs/1609.01575v3) (2017),
-the most recent one during the time working on it (Dec 2020 - Dec 2021).
+the most recent one during the time working on it (Dec 2020 - Apr 2022).
 
 ## Contents
 

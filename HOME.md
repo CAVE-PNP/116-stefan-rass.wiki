@@ -7,7 +7,7 @@ They seem similar in many respects, both having a refined set of features
 and both having been in development for more than 30 years,
 with an active community and steady support.
 
-As outlined in the [Comparison](isa-isa-vs-coq.md), Coq is easier to use
+As outlined in the [Comparison](isa-vs-coq), Coq is easier to use
 for small scale precise manipulation (for example, rewriting the current
 proof goals) and Isabelle provides powerful automatic solvers that
 help prevent small scale manipulations from being necessary.
@@ -15,21 +15,20 @@ help prevent small scale manipulations from being necessary.
 ## Contents
 
 - Proof Assistants
-  - [Isabelle Overview](isabelle.md)
-    - [Useful Settings](isabelle-useful-settings.md)
-    - [Simpl](simpl-notes.md)
+  - [Isabelle Overview](isabelle)
+    - [Useful Settings](isabelle-useful-settings)
+    - [Simpl](simpl-notes)
       (imperative program verification framework for Isabelle)
-  - [Coq Overview](coq.md)
-  - [Comparison of Isabelle and Coq](isa-vs-coq.md)
+  - [Coq Overview](coq)
+  - [Comparison of Isabelle and Coq](isa-vs-coq)
 - P vs NP
-  - [Claimed Solutions of $`P`$ vs $`NP`$](papers.md)
-  - [Meta Results on Proofs Surrounding $`P`$ vs $`NP`$](meta-results.md)
-- [Sources, Resources, Literature and Further Reading](sources.md)
+  - [Claimed Solutions of $`P`$ vs $`NP`$](papers)
+  - [Meta Results on Proofs Surrounding $`P`$ vs $`NP`$](meta-results)
+- [Sources, Resources, Literature and Further Reading](sources)
 
 ## Meta
 
 ### Math Markup in Markdown
 
-GitLab supports $`\LaTeX`$ math markdown using [$`\KaTeX`$](https://katex.org/)
-for [some time](https://gitlab.com/gitlab-org/gitlab/-/commit/2d170a20dc4cd3423ac7994c797cae8fbed263ba) now.
-See the examples [here](https://git-ainf.aau.at/help/user/markdown.md#math).
+GitLab supports $`\LaTeX`$ math markdown using [$`\KaTeX`$](https://katex.org/).
+See the examples [here](https://gitlab.aau.at/help/user/markdown#math).

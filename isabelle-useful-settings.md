@@ -45,7 +45,7 @@ Access options in `Utilities > Global Options`
   - restart to apply
     - compiles at first launch and on changes to the imported libraries
     - significantly reduces start-up time on subsequent launches
-  - `HOL-Library` is a good start, see the section on [Session Images](isabelle.md#mechanics-and-session-images)
+  - `HOL-Library` is a good start, see the section on [Session Images](isabelle#mechanics-and-session-images)
 
 ## Shortcuts
 
@@ -69,7 +69,7 @@ Some particularly useful actions with suggested shortcuts:
 
 ## Abbreviations
 
-These are configured in `$ISABELLE_USER_HOME/etc/symbols` (see `max_notes/isabelle.md#adjusting-abbreviations`).  
+These are configured in `$ISABELLE_USER_HOME/etc/symbols` (see `max_notes/isabelle#adjusting-abbreviations`).  
 Note that jEdit provides built-in support for abbreviations (`Global Options > jEdit > Abbreviations`),
 however those are independent of the standard Isabelle symbol abbreviations
 (such as `==>` being replaced by `⟹` immediately after typing it).
