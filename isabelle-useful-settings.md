@@ -22,6 +22,13 @@ Access options in `Utilities > Global Options`
 
 ## Isabelle-specific
 
+- select a session to load at start-up (if there are many slow imports in the project)
+  - in `Theories` panel (docked on the right by default, alternatively activate using `Plugins > Isabelle > Theories panel`)  
+    or in `Plugin Options > Isabelle > Logic`
+  - restart to apply
+    - compiles at first launch and on changes to the imported libraries
+    - significantly reduces start-up time on subsequent launches
+  - `HOL-Library` is a good start, see the section on [Session Images](isabelle#mechanics-and-session-images)
 - reduce Tooltip Delay (snappier `Ctrl+Mouseover` popup)
   - `Plugin Options > Isabelle > Tooltip Delay`
   - interferes with `Ctrl+C` when too low
@@ -39,13 +46,6 @@ Access options in `Utilities > Global Options`
   - not recommended (slow, may impact performance); use manually instead
     - `methods` is similar to `try0`
     - `sledgehammer`
-- select a session to load at start-up (if there are many slow imports in the project)
-  - in `Theories` panel (docked on the right by default, alternatively activate using `Plugins > Isabelle > Theories panel`)  
-    or in `Plugin Options > Isabelle > Logic`
-  - restart to apply
-    - compiles at first launch and on changes to the imported libraries
-    - significantly reduces start-up time on subsequent launches
-  - `HOL-Library` is a good start, see the section on [Session Images](isabelle#mechanics-and-session-images)
 
 ## Shortcuts
 
@@ -53,6 +53,8 @@ Edit shortcuts in `Global Options > jEdit > Shortcuts`.
 
 Some particularly useful actions with suggested shortcuts:
 
+- Code Actions
+  - _Redo_ `Ctrl+Shift+Z` <!-- (by default assigned to _Go to last error_) -->
 - Navigation
   - _Back_ `Alt+Left` <!-- (by default assigned to _Shift Indent Left_) -->
   - _Forward_ `Alt+Right` <!-- (by default assigned to _Shift Indent Right_) -->
@@ -66,6 +68,9 @@ Some particularly useful actions with suggested shortcuts:
         have no observable effect -->
 - Utility
   - Show tooltip `Ctrl+Q` <!-- (by default assigned to _Exit_) -->
+
+Note: when overwriting predefined shortcuts,
+Isabelle/jEdit will prompt for confirmation on next launch.
 
 ## Abbreviations
 
