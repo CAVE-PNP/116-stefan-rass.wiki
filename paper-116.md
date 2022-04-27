@@ -21,6 +21,7 @@ the most recent one during the time working on it (Dec 2020 - Apr 2022).
     - [Complexity Theory and Foundations](#complexity-theory-and-foundations)
       - [Selecting a TM framework](#selecting-a-tm-framework)
       - [Complexity Theory and the TM Encoding Scheme](#complexity-theory-and-the-tm-encoding-scheme)
+      - [A Theory of Turing Machines](#a-theory-of-turing-machines)
 
 ## Overview
 
@@ -179,6 +180,36 @@ and most other results would be of use for our project.
 
 <!-- https://gitlab.aau.at/cave-pnp/self/-/commit/214cdf14695ce02dec2a03d95bfb4bb5c021b48a -->
 
+#### A Theory of Turing Machines
+
 This sparked efforts to create a framework that was more suited for our requirements.
 In particular we need multi-tape TMs over arbitrary (finite) alphabets
 and an injective encoding into binary strings.
+
+We initially defined TMs as records over arbitrary types of states and symbols.
+The record corresponds to the typical TM definition as tuples.
+TM validity assumptions are grouped in a _locale_,
+including the finiteness of states and symbols,
+and validity of outputs of the transition function.
+This definition proved unwieldy, however,
+as proving that symbols on the tape are _valid_ (members of the TM's set of states)
+was frequently required and introduced a significant amount of additional complexity,
+even to otherwise trivial propositions.
+
+<!-- https://gitlab.aau.at/cave-pnp/self/-/commit/e25cd75b0d888d6f733275f950154651fd55bc32 -->
+
+As this limited the definition's flexibility and the feasibility
+to construct higher-level results in complexity theory,
+we changed the definition to account for the shortcomings.
+Two main conceptual changes were made:
+(1) To simplify proofs and definitions, this iteration was defined as
+a record over a _finite type_ of symbols.
+(2) Following the approach of Xu et al., <!-- `Universal_Turing_Machine` -->
+we removed assumptions and instead encoded them in the TM-related definitions.
+For instance, to enforce that execution stops on a final state,
+the validity assumptions previously included that for final states,
+the _next state_ (determined from the transition function) is identical to the previous state.
+The new version dropped this assumption and redefined the `step` function
+to force this behavior on final states.
+These changes significantly improved usability of the definitions and allowed
+to prove properties that were previously deemed unfeasible.
