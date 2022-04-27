@@ -14,9 +14,13 @@ the most recent one during the time working on it (Dec 2020 - Apr 2022).
   - [Overview](#overview)
     - [Summary](#summary)
     - [Structure](#structure)
-  - [Results](#results)
+  - [Formalization](#formalization)
     - [Pre-Formalization Work](#pre-formalization-work)
-    - [Formalization](#formalization)
+    - [Gödel Numbering, Density Functions and the Language of Squares](#gödel-numbering-density-functions-and-the-language-of-squares)
+    - [Adjacent Squares and Shared Prefixes](#adjacent-squares-and-shared-prefixes)
+    - [Complexity Theory and Foundations](#complexity-theory-and-foundations)
+      - [Selecting a TM framework](#selecting-a-tm-framework)
+      - [Complexity Theory and the TM Encoding Scheme](#complexity-theory-and-the-tm-encoding-scheme)
 
 ## Overview
 
@@ -48,7 +52,7 @@ and pose the main theorem (Thm. 2.4: Weak OWFs exist).
 Section 4 is the proof of the main theorem, and section 5 discusses implications
 (Cor. 5.1: $`P \ne NP`$) and possible threats to validity.
 
-## Results
+## Formalization
 
 ### Pre-Formalization Work
 
@@ -59,9 +63,7 @@ However, no serious threats to the validity of the paper arose,
 as consultation with the author revealed them to be
 either spelling mistakes ("typos") or misunderstandings.
 
-### Formalization
-
-#### Gödel Numbering, Density Functions and the Language of Squares
+### Gödel Numbering, Density Functions and the Language of Squares
 
 The first milestone in formalizing the paper were Lemmas 4.1 ($`dens_L(x) \le x`$)
 and 4.2 ($`dens_{SQ}(x) \in \Theta(\sqrt{x})`$).
@@ -97,7 +99,7 @@ which in turn causes the density of `SQ` to be equal to the discrete square root
 
 <!-- https://gitlab.aau.at/cave-pnp/self/-/commit/768dbbc50a53af291b5934b3be94026d7c1fb284 -->
 
-#### Adjacent Squares and Shared Prefixes
+### Adjacent Squares and Shared Prefixes
 
 The next result in the paper was Theorem 4.5 /deterministic time hierarchy theorem (THT)),
 which we chose to ignore for the time being due to its established status in complexity theory,
@@ -121,17 +123,17 @@ that mitigated this issue.
 
 <!-- https://gitlab.aau.at/cave-pnp/self/-/commit/2d729f825a5e5be4cbbdba2087cb74e4cd33c422 -->
 
-#### Complexity Theory and Foundations
+### Complexity Theory and Foundations
 
 The next steps, including the somewhat involved encoding of TMs detailed in ch. 4.2,
 required an formal implementation of Turing Machines (TM).
 
-##### Selecting a TM framework
+#### Selecting a TM framework
 
 Since formalizing TMs has been assessed as a "daunting prospect"
 (from _Michael Norrish: Mechanised Computability Theory_;
 a quote included in every paper on formalizing TMs),
-we chose the existing Isabelle session (~library) `Universal_Turing_Machine`
+we initially chose the existing Isabelle session (~library) `Universal_Turing_Machine`
 (see [Xu et al.: Mechanising Turing Machines and Computability Theory in Isabelle/HOL],
 [code in the AFP](https://foss.heptapod.net/isa-afp/afp-devel/-/tree/branch/default/thys/Universal_Turing_Machine)).
 A severe limitation of `Universal_Turing_Machine` is its focus on pure computation theory;
@@ -160,7 +162,7 @@ Since we had already chosen Isabelle as our main platform for this project
 and to be able to return to the main project focus (the paper's content)
 we continued with `Universal_Turing_Machine`.
 
-##### Complexity Theory and the TM Encoding Scheme
+#### Complexity Theory and the TM Encoding Scheme
 
 Towards finishing Lemma 4.6 the next step was to build a vocabulary of
 basic terms in complexity theory as well as implementing the definitions
@@ -174,6 +176,8 @@ to encode a TM's transition function.
 Combined with the unary encoding used throughout the library,
 this lead to severe doubts that the UTM
 and most other results would be of use for our project.
+
+<!-- https://gitlab.aau.at/cave-pnp/self/-/commit/214cdf14695ce02dec2a03d95bfb4bb5c021b48a -->
 
 This sparked efforts to create a framework that was more suited for our requirements.
 In particular we need multi-tape TMs over arbitrary (finite) alphabets
