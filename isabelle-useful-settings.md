@@ -55,6 +55,10 @@ Some particularly useful actions with suggested shortcuts:
 
 - Code Actions
   - _Redo_ `Ctrl+Shift+Z` <!-- (by default assigned to _Go to last error_) -->
+  - _Select all occurences of formal entity at caret_ `F2` or `Shift+F6`
+    - this is the closest thing to "smart rename" available in Isabelle/jEdit
+      (cf. [VSCode](https://code.visualstudio.com/docs/editor/refactoring#_rename-symbol)
+      and [IntelliJ](https://www.jetbrains.com/help/idea/rename-refactorings.html))
 - Navigation
   - _Back_ `Alt+Left` <!-- (by default assigned to _Shift Indent Left_) -->
   - _Forward_ `Alt+Right` <!-- (by default assigned to _Shift Indent Right_) -->
