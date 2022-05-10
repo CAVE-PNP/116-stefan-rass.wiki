@@ -185,6 +185,8 @@ as well as the page [Course Material](https://isabelle.in.tum.de/community/Cours
   ([Part 1: Good Proofs](https://proofcraft.org/blog/isabelle-style.html),
   [Part 2: Good Style](https://proofcraft.org/blog/isabelle-style-part2.html))
   - Tips/~Conventions for Isabelle/HOL
+- [Style Guide for Contributors to IsarMathLib](http://www.nongnu.org/isarmathlib/IsarMathLib/CONTRIBUTING.html)
+  - proposes some interesting rules for additional readability in Isar proofs
 
 ## Coq
 
@@ -308,10 +310,18 @@ Based on the Calculus of (Co)Inductive Constructions, like Coq.
 
   \-- Manuel Herold, Personal communications (Max), 2021-01-08.
 
-- The quote in the section on [Relativization (Basic Idea)](#Basic-Idea)
+- The quote in the section on [Relativization (Basic Idea)](meta-results#basic-idea)
 - From the preface of Concrete Semantics (cited above), on theorem proving assistants:
   - > The beauty is that this includes checking the logical correctness of all proof text. No more 'proofs' that look more like LSD trips than coherent chains of logical arguments.
   - > But only recently have proof assistants become mature enough for inflicting them on students without causing the students too much pain.
+
+- A "snarky remark" on possible reasons for why there is no sledgehammer for Coq
+  (from Lawrence Paulson: [Sledgehammer: some history, some tips](https://lawrencecpaulson.github.io/2022/04/13/Sledgehammer.html#that-last-snarky-remark))
+  - > One of the reasons I prefer higher-order logic to dependent type theories — apart from simple semantics, equality that works and no need to put everything in the kernel — is that dependent types seem to make automation much more difficult. Groups with access to institutional support and steady, ample resources still don’t seem to have duplicated what had been built at Cambridge on a single £250K grant. And please don’t say “dependent type checking makes other automation unnecessary”. Yes, I keep hearing this.
+
+- From Scott Aaronson: [Death of proof greatly exaggerated](https://scottaaronson.blog/?p=4133) (answer to John Horgan: [The Death of Proof](https://marktomforde.com/academic/miscellaneous/images/DeathOfProof.pdf))
+  - > In many areas of math (including my own, theoretical computer science), proofs have continued to get longer and harder for any one person to absorb.  This has led some to advocate a split approach, wherein human mathematicians would talk to each other only about the handwavy intuitions and high-level concepts, while the tedious verification of details would be left to computers.  So far, though, the huge investment of time needed to write proofs in machine-checkable format — for almost no return in new insight — has prevented this approach’s wide adoption.
+  - see also the wider discussion on whether automated proof assistants are the end of formal mathematics, for instance [Okay, Maybe Proofs Aren't Dying After All](https://blogs.scientificamerican.com/cross-check/okay-maybe-proofs-arent-dying-after-all/) by John Horgan
 
 ## Additional reading
 

@@ -77,6 +77,8 @@ TODO emacs & proof general?
 
 TODO overlap with simplification => merge?
 
+TODO [Isabelle/auto2](https://github.com/bzhan/auto2), as referenced in this [answer](https://proofassistants.stackexchange.com/a/659)
+
 Isabelle provides the Isabelle/Isar language extension
 (the recommended way to write proofs \[citation needed]),
 which enables proofs that state intermediate results
