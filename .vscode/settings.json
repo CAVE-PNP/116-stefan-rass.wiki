@@ -12,5 +12,7 @@
         "simpl-notes.md": ["## Contents"],
         "sources.md": ["## Contents"],
         "TM-impl.md": ["## Contents"],
-    }
+    },
+    "markdown.extension.toc.slugifyMode": "gitlab",
+    "mdmath.delimiters": "gitlab"
 }
