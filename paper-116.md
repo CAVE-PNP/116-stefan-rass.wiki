@@ -9,19 +9,14 @@ the most recent one during the time working on it (Dec 2020 - Apr 2022).
 
 ## Contents
 
-- [Formalizing Paper #116](#formalizing-paper-116)
-  - [Contents](#contents)
-  - [Overview](#overview)
-    - [Summary](#summary)
-    - [Structure](#structure)
-  - [Formalization](#formalization)
-    - [Pre-Formalization Work](#pre-formalization-work)
-    - [Gödel Numbering, Density Functions and the Language of Squares](#gödel-numbering-density-functions-and-the-language-of-squares)
-    - [Adjacent Squares and Shared Prefixes](#adjacent-squares-and-shared-prefixes)
-    - [Complexity Theory and Foundations](#complexity-theory-and-foundations)
-      - [Selecting a TM framework](#selecting-a-tm-framework)
-      - [Complexity Theory and the TM Encoding Scheme](#complexity-theory-and-the-tm-encoding-scheme)
-      - [A Theory of Turing Machines](#a-theory-of-turing-machines)
+- [Overview](#overview)
+  - [Summary](#summary)
+  - [Structure](#structure)
+- [Formalization](#formalization)
+  - [Pre-Formalization Work](#pre-formalization-work)
+  - [Gödel Numbering, Density Functions and the Language of Squares](#gödel-numbering-density-functions-and-the-language-of-squares)
+  - [Adjacent Squares and Shared Prefixes](#adjacent-squares-and-shared-prefixes)
+  - [Complexity Theory and Foundations](#complexity-theory-and-foundations)
 
 ## Overview
 

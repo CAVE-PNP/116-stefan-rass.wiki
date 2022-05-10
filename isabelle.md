@@ -1,16 +1,15 @@
 # Isabelle
 
-- [Isabelle](#isabelle)
-  - [Getting Started](#getting-started)
-    - [Theories and Imports](#theories-and-imports)
-  - [Proof methods (work in progress)](#proof-methods-work-in-progress)
-  - [General](#general)
-  - [Technical Overview](#technical-overview)
-    - [Structure](#structure)
-    - [Versions](#versions)
-    - [IDEs](#ides)
-    - [Sessions](#sessions)
-    - [Theory Presentation](#theory-presentation)
+- [Getting Started](#getting-started)
+  - [Theories and Imports](#theories-and-imports)
+- [Proof methods (work in progress)](#proof-methods-work-in-progress)
+- [General](#general)
+- [Technical Overview](#technical-overview)
+  - [Structure](#structure)
+  - [Versions](#versions)
+  - [IDEs](#ides)
+  - [Sessions](#sessions)
+  - [Theory Presentation](#theory-presentation)
 
 ## Getting Started
 

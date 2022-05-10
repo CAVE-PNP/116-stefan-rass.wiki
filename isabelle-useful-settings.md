@@ -2,15 +2,13 @@
 
 Access options in `Utilities > Global Options`
 
-## Content
+## Contents
 
-- [Isabelle/jEdit Settings Guide](#isabellejedit-settings-guide)
-  - [Content](#content)
-  - [Editor](#editor)
-  - [Isabelle-specific](#isabelle-specific)
-  - [Shortcuts](#shortcuts)
-  - [Abbreviations](#abbreviations)
-  - [Non-recommended options](#non-recommended-options)
+- [Editor](#editor)
+- [Isabelle-specific](#isabelle-specific)
+- [Shortcuts](#shortcuts)
+- [Abbreviations](#abbreviations)
+- [Non-recommended options](#non-recommended-options)
 
 ## Editor
 

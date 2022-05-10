@@ -1,15 +1,14 @@
 # Comparison
 
-- [Comparison](#comparison)
-  - [Coq Overview](#coq-overview)
-  - [Isabelle Overview](#isabelle-overview)
-  - [Editors and Environments](#editors-and-environments)
-  - [Readability of Proofs](#readability-of-proofs)
-  - [Automation and Tools](#automation-and-tools)
-    - [Term simplification](#term-simplification)
-    - [Manual search for relevant lemmas](#manual-search-for-relevant-lemmas)
-    - [Automagically find proofs](#automagically-find-proofs)
-    - [More](#more)
+- [Coq Overview](#coq-overview)
+- [Isabelle Overview](#isabelle-overview)
+- [Editors and Environments](#editors-and-environments)
+- [Readability of Proofs](#readability-of-proofs)
+- [Automation and Tools](#automation-and-tools)
+  - [Term simplification](#term-simplification)
+  - [Manual search for relevant lemmas](#manual-search-for-relevant-lemmas)
+  - [Automagically find proofs](#automagically-find-proofs)
+  - [More](#more)
 
 ## Coq Overview
 

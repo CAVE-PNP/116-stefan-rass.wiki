@@ -1,0 +1,16 @@
+{
+    "markdown.extension.toc.levels": "2..3",
+    "markdown.extension.toc.omittedFromToc": {
+        "coq.md": ["## Contents"],
+        "HOME.md": ["## Contents"],
+        "isa-vs-coq.md": ["## Contents"],
+        "isabelle-useful-settings.md": ["## Contents"],
+        "isabelle.md": ["## Contents"],
+        "meta-results.md": ["## Contents"],
+        "paper-116.md": ["## Contents"],
+        "papers.md": ["## Contents"],
+        "simpl-notes.md": ["## Contents"],
+        "sources.md": ["## Contents"],
+        "TM-impl.md": ["## Contents"],
+    }
+}

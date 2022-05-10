@@ -2,14 +2,12 @@
 
 ## Contents
 
-- [Considerations for Implementing (a Theory of) Turing Machines in Isabelle](#considerations-for-implementing-a-theory-of-turing-machines-in-isabelle)
-  - [Contents](#contents)
-  - [Aspects/Questions](#aspectsquestions)
-    - [Modelling Higher-Level Concepts](#modelling-higher-level-concepts)
-    - [States](#states)
-    - [Tapes](#tapes)
-    - [Naming](#naming)
-  - [Existing (Formal) TM Definitions](#existing-formal-tm-definitions)
+- [Aspects/Questions](#aspectsquestions)
+  - [Modelling Higher-Level Concepts](#modelling-higher-level-concepts)
+  - [States](#states)
+  - [Tapes](#tapes)
+  - [Naming](#naming)
+- [Existing (Formal) TM Definitions](#existing-formal-tm-definitions)
 
 ## Aspects/Questions
 

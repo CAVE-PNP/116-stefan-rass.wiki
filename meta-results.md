@@ -6,12 +6,10 @@ some more concrete showing that certain techniques are doomed to fail.
 
 ## Contents
 
-- [Meta Results on Proofs surrounding $`P`$ vs $`NP`$](#meta-results-on-proofs-surrounding-p-vs-np)
-  - [Contents](#contents)
-  - [Barriers](#barriers)
-    - [Relativization](#relativization)
-    - [Natural Proofs](#natural-proofs)
-  - [TODO](#todo)
+- [Barriers](#barriers)
+  - [Relativization](#relativization)
+  - [Natural Proofs](#natural-proofs)
+- [TODO](#todo)
 
 ## Barriers
 

@@ -3,13 +3,14 @@
 Seems more focused on functional aspect and proving the correctness of programs
 (including generating certified programs from proofs of correctness for said programs).
 
-- [Coq](#coq)
-  - [Mathematical Foundations](#mathematical-foundations)
-    - [Additional Reading](#additional-reading)
-  - [Coq IDEs](#coq-ides)
-    - [CoqIde](#coqide)
-    - [jsCoq](#jscoq)
-    - [VSCoq (VSCode)](#vscoq-vscode)
+## Contents
+
+- [Mathematical Foundations](#mathematical-foundations)
+  - [Additional Reading](#additional-reading)
+- [Coq IDEs](#coq-ides)
+  - [CoqIde](#coqide)
+  - [jsCoq](#jscoq)
+  - [VSCoq (VSCode)](#vscoq-vscode)
 
 ## Mathematical Foundations
 
