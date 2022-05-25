@@ -1,9 +1,10 @@
-# Isabelle/jEdit Settings Guide
+# _Opinionated_ Isabelle/jEdit Settings Guide
 
 Access options in `Utilities > Global Options`
 
 ## Contents
 
+- [Contents](#contents)
 - [Editor](#editor)
 - [Isabelle-specific](#isabelle-specific)
 - [Shortcuts](#shortcuts)
