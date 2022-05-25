@@ -33,7 +33,7 @@ These concepts enable more constructions, like the polynomial hierarchy $`PH`$.
 
 #### Basic Idea
 
-It can then be shown, that oracles $`A`$ and $`B`$ exist, such that
+It can then be shown that oracles $`A`$ and $`B`$ exist, such that
 $`P^A = NP^A`$ and $`P^B ≠ NP^B`$ hold
 (see [Baker-Gill-Solovay-1975](doi.org/10.1137/0204037)).
 In other words, $`P = NP`$ holds _relative to oracle $`A`$_,
@@ -52,9 +52,9 @@ and the answer by [Timothy Chow](https://mathoverflow.net/a/76021):
 > as sets of strings is the following spurious argument that has confused
 > generations of students.
 > Assume that $`P = NP`$. Then for all oracles $`A`$, $`P^A = NP^A`$.
-> But by Baker–Gill–Solovay, we know that there exists an oracle A
+> But by Baker–Gill–Solovay, we know that there exists an oracle $`A`$
 > such that $`P^A ≠ NP^A`$. This is a contradiction. Hence $`P ≠ NP`$. Q.E.D.,
-> and I await my $1 million check.
+> and I await my \$1 million check.
 
 Note: the flaw in this argument as noted by the author himself
 is the assumption that $`P = NP`$ implies $`P^A = NP^A`$.

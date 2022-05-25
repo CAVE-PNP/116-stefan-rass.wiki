@@ -180,7 +180,7 @@ This procedure provably solves the halting problem
 in any way it could be defined in Isabelle in one step,
 since any definition can be turned into a deciding function,
 regardless of whether it is actually computable.
-Isabelle code for this example can be found in [Simpl_Notes.thy](../isa_examples/Simpl_Notes.thy).
+<!-- Isabelle code for this example can be found in [Simpl_Notes.thy](../isa_examples/Simpl_Notes.thy). -->
 
 #### Mitigation
 

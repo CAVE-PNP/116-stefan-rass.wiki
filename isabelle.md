@@ -74,7 +74,7 @@ listed from ~weak to strong
 
 **_TODO_** unfold (acts on all subgoals)
 
-_simp_. (Acts on all subgoals?)
+_simp_.
 Simplifies terms as much as possible using a set of predefined
 simplification rules. Will apply simplifications to both sides of equations
 until equality is reached, or no more rules are applicable.
@@ -184,8 +184,6 @@ and bundled with the Isabelle installer.
 Note: Makarius Wenzel, one of the main contributors to Isabelle,
 also contributes to jEdit.
 
-TODO Isabelle/PIDE
-
 ##### Adjusting abbreviations
 
 TODO: verify that the following statements (changing symbol settings)
@@ -238,17 +236,17 @@ Does provide a less streamlined experience than Isabelle/jEdit,
 as the user has to manually install the IDE and extensions in addition to
 Isabelle itself.
 
-##### Support and trends
+Isabelle/VSCode started as an experiment (to learn from the VSCode platform)
+[`talk:isa-news` (at ~22min)](https://youtu.be/MpJZI1M_uVs?t=1342).
+It currently lacks some core features of Isabelle/jEdit (todo examples)
+and suffers from a few significant limitations (todo examples).
 
-According to [`talk:isa-news` (at ~22min)](https://youtu.be/MpJZI1M_uVs?t=1342),
-Isabelle/VSCode is more of an experiment (to learn from the VSCode platform),
-and there are no intentions of making this a supported and recommended
-main platform for Isabelle.
-This attitude towards VSCode is due to it being somewhat resource-inefficient
-(since it is an [Electron](https://www.electronjs.org/) app with a different
-language server interface than PIDE, the one built for Isabelle/jEdit),
-but providing many benefits that are not (yet) available in jEdit that stem
-from its open framework and large community (see also `talk:isa-vscode`).
+It is currently planned to include a pre-configured VSCodium in the Isabelle distribution
+(see [Isabelle/VSCode as bundled application](https://isabelle-dev.sketis.net/phame/post/view/54/isabelle_vscode_as_bundled_application/)).
+This follows various improvments to Isabelle/VSCode made as part of a Bachelor thesis
+(see Denis Paluca: [Isabelle/VSCode: Editor Improvements and Prover IDE integrations](https://www21.in.tum.de/students/past/vscode_plugin_improvements/index.html)).
+
+(see also `talk:isa-vscode`).
 
 ##### Isabelle/VSCode Setup
 
