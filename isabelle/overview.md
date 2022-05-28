@@ -2,9 +2,7 @@
 
 - [Getting Started](#getting-started)
   - [Theories and Imports](#theories-and-imports)
-- [General](#general)
-- [Technical Overview](#technical-overview)
-  - [Structure](#structure)
+- [Technical](#technical)
   - [Versions](#versions)
 
 ## Getting Started
@@ -41,16 +39,9 @@ In the absence of reasons against it, importing one of these is highly recommend
 
 For more information and advanced concepts see [Sessions](#sessions).
 
-## General
+## Technical
 
-> Remember that `f t u` means `(f t) u` and not `f (t u)`!
->
-> equality has a high priority \[...] `¬ ¬ P = P` means `¬ ¬ (P = P)` and
-> not `(¬ ¬ P) = P`. When using `=` to mean logical equivalence,
-> enclose both operands in parentheses, as in `(A ^ B) = (B ^ A)`
-
-## Technical Overview
-
+<!--
 ### Structure
 
 Terms like "Isabelle/\<name>" denote "\<name> in the context of Isabelle".
@@ -74,6 +65,7 @@ Notable components:
     e.g. `from <premises> have <proposition> by <method>`
 - Isabelle/PIDE is a protocol for communication between a language kernel and an IDE
   - this is used with Isabelle/jEdit and, through an abstraction layer, with Isabelle/VSCode
+-->
 
 ### Versions
 

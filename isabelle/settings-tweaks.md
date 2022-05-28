@@ -9,7 +9,6 @@ Access options in `Utilities > Global Options`
 - [Isabelle-specific](#isabelle-specific)
 - [Shortcuts](#shortcuts)
 - [Abbreviations](#abbreviations)
-- [Non-recommended options](#non-recommended-options)
 
 ## Editor
 
@@ -57,7 +56,7 @@ Some particularly useful actions with suggested shortcuts:
   - _Select all occurences of formal entity at caret_ `F2` or `Shift+F6`
     - this is the closest thing to "smart rename" available in Isabelle/jEdit
       (cf. [VSCode](https://code.visualstudio.com/docs/editor/refactoring#_rename-symbol)
-      and [IntelliJ](https://www.jetbrains.com/help/idea/rename-refactorings.html))
+      and [IntelliJ](https://www.jetbrains.com/help/idea/rename-refactorings.html#invoke-rename-refactoring))
 - Navigation
   - _Back_ `Alt+Left` <!-- (by default assigned to _Shift Indent Left_) -->
   - _Forward_ `Alt+Right` <!-- (by default assigned to _Shift Indent Right_) -->
@@ -104,6 +103,7 @@ Some useful additions are presented here:
 \<equiv> code: 0x002261 abbrev: == abbrev: ===
 ```
 
+<!--
 ## Non-recommended options
 
 Options that may sound interesting but should not be touched
@@ -112,3 +112,4 @@ Options that may sound interesting but should not be touched
   - enables `x86_64` (true 64-bit) version of PolyML instead of the [default `x86_64_32`](https://mailmanbroy.informatik.tu-muenchen.de/pipermail/isabelle-dev/2019-January/008176.html)
     - `x86_64_32` implements 32-bit values on a 64-bit system, increasing effective memory bandwidth
     - `x86_64` is in most cases slower (see [benchmarks](https://mailmanbroy.informatik.tu-muenchen.de/pipermail/isabelle-dev/2019-January/016637.html))
+-->

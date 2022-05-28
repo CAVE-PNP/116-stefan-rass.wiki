@@ -4,7 +4,7 @@ The available options include:
 
 - _Isabelle/jEdit_, the modified and preconfigured distribution of _jEdit_
   bundled with Isabelle installers
-- _Visual Studio Code_ with the _Isabelle_ plugin
+- _Visual Studio Code_ with the _Isabelle_ plugin (corresponding to the Isabelle version)
 
 Deprecated or not supported:
 
@@ -22,9 +22,6 @@ _However_, considering all options, this seems to be the most promising one
 with the best user experience.
 Isabelle/jEdit comes ready for use, preconfigured,
 and bundled with the Isabelle installer.
-
-Note: Makarius Wenzel, one of the main contributors to Isabelle,
-also contributes to jEdit.
 
 ### Adjusting abbreviations
 
@@ -76,19 +73,18 @@ _Note: the lines are copied and modified from the system version of **`symbols`*
 
 Does provide a less streamlined experience than Isabelle/jEdit,
 as the user has to manually install the IDE and extensions in addition to
-Isabelle itself.
+Isabelle itself (though this is subject to change).
 
 Isabelle/VSCode started as an experiment (to learn from the VSCode platform)
-[`talk:isa-news` (at ~22min)](https://youtu.be/MpJZI1M_uVs?t=1342).
-It currently lacks some core features of Isabelle/jEdit (todo examples)
-and suffers from a few significant limitations (todo examples).
-
-It is currently planned to include a pre-configured VSCodium in the Isabelle distribution
-(see [Isabelle/VSCode as bundled application](https://isabelle-dev.sketis.net/phame/post/view/54/isabelle_vscode_as_bundled_application/)).
-This follows various improvments to Isabelle/VSCode made as part of a Bachelor thesis
-(see Denis Paluca: [Isabelle/VSCode: Editor Improvements and Prover IDE integrations](https://www21.in.tum.de/students/past/vscode_plugin_improvements/index.html)).
-
+[`talk:isa-news` (at ~22min)](https://youtu.be/MpJZI1M_uVs?t=1342)
 (see also `talk:isa-vscode`).
+It currently suffers from a few significant limitations
+(lacks Isabelle settings, no semantic highlighting in output, bad symbol handling, slower than jEdit).
+
+The Isabelle distribution is planned to include a pre-configured VSCodium in the future
+(see [Isabelle/VSCode as bundled application](https://isabelle-dev.sketis.net/phame/post/view/54/isabelle_vscode_as_bundled_application/)).
+This follows various improvements to Isabelle/VSCode made as part of a Bachelor thesis
+(see Denis Paluca: [Isabelle/VSCode: Editor Improvements and Prover IDE integrations](https://www21.in.tum.de/students/past/vscode_plugin_improvements/index.html)).
 
 ### Isabelle/VSCode Setup
 
