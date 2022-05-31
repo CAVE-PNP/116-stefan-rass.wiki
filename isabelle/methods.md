@@ -199,6 +199,55 @@ Sources: `prog-prove.pdf`, `tutorial.pdf` chapter 3.1.4
 
 **_TODO_** auto (acts on all subgoals)
 
+## More Tools
+
+### Auto2
+
+Auto2 is a proof framework for Isabelle.
+It introduces the powerful `auto2` method and a custom proof language similar to Isar,
+both of which can be used alongside Isabelle/Isar proofs.
+
+The proof language <!-- TODO has this language a name? --> is a step further toward reasoning in steps
+that a human may take ("proof scripts at a level of detail comparable to human exposition").
+In it, it is not necessary to reference local facts directly (everything in the local context is available (?)), or specify methods used to proof an individual step (everything is `by auto2`).
+
+Example: Excerpt from `Auto2_HOL/HOL/Primes_Ex.thy` (re-proves results from `HOL/Computational_Algebra/Primes.thy` as a benchmark).
+
+```isabelle
+(* from Auto2_HOL/HOL/Primes_Ex.thy *)
+
+definition prime :: "nat ⇒ bool" where [rewrite]:
+  "prime p = (1 < p ∧ (∀m. m dvd p ⟶ m = 1 ∨ m = p))"
+
+theorem exists_prime: "∃p. prime p"
+@proof @have "prime 2" @qed
+
+lemma prime_odd_nat: "prime p ⟹ p > 2 ⟹ odd p" by auto2
+```
+
+Trying to reproduce `exists_prime` in regular Isar yields:
+
+```isabelle
+theorem exists_prime: "∃p. prime p"
+proof
+  show "prime 2" unfolding prime_def
+    sledgehammer (* "spass": Try this: *)
+    by (meson dvd_add_triv_left_iff dvd_antisym dvd_trans even_plus_one_iff one_dvd one_less_numeral_iff semiring_norm(76))
+qed
+```
+
+These and more examples from `Primes_Ex.thy`
+demonstrate impressively concise proofs, but these seem harder to read
+(this may be due to missing familiarity with the framework).
+
+In the examples there is a significant amount of "setup" work;
+marking lemmas for use in `auto2` and specifying the necessary conditions therefore
+(these are similar but apparently not equal to the existing `simp, intro, ...` tags in Isabelle).
+In addition, it is currently not possible (?) to incorporate Isar and the `auto2` proof language as subproofs in each other.
+These two properties seem to entail that projects can be developed either mainly with or mainly without `auto2`.
+
+Auto2 is included in the AFP. To use it, import `Auto2_HOL.Auto2_Main`.
+
 ## Sources, Further Reading
 
 The cookbook's section on [Proof Methods](https://isabelle.systems/cookbook/src/proofs/methods/) is recommended reading.
