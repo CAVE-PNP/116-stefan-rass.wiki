@@ -1,5 +1,33 @@
 # Proof methods (work in progress)
 
+## Quick Reference
+
+- **Proof-finding meta-tools** (find and suggest proofs)
+  - `try` - try everything (built-in & external solvers, counterexample finders)
+  - `try0` - try fast built-in solvers
+  - `sledgehammer` - try external tools (slower but more powerful)
+- **Generic solvers** (solve (sub)goals in proofs)
+  - `auto` combines the methods of `simp` and `blast` (acts on all subgoals)
+  - `simp` repeatedly rewrites the goal with _simplification_ rules (`simp_all` acts on all subgoals)
+  - `blast` applies natural-deduction-style reasoning (the _classical reasoner_)
+  - `force` is comparable to `auto` in terms of capabilities
+  - `arith`, `linarith`
+  - `auto2` part of the Auto2 project (needs AFP import `Auto2_HOL.Auto2_Main`)
+- **Single-step methods**
+  - `induction` applies induction-style case-distinctions
+  - `cases` applies arbitrary case-distinctions
+  - `unfold` rewrites the goal given arbitrary equations ("definitional rewrite rules")
+    - `rewrite` grants more control (needs import `HOL-Library.Rewrite`)
+  - `intro`, `elim` apply introduction and elimination rules, respectively
+  - `rule` applies a single rule (backward reasoning)
+- **Lesser known methods**
+  - `fact` solves the goal if the rule matches the goal exactly
+  - `fast`, `best`, `slow` follow a similar approach as `blast`
+    - `fastforce`, `bestsimp`, `slowsimp` integrate the simplifier into these methods, respectively
+- Related commands
+  - `..` (= `by standard`) tries to solve the goal in a single intro/elim step
+  - `.` (= `by this`) solves the goal if the assumptions (applied in order) already match it
+
 ## Automated Proof Finding Tools
 
 While there is value in knowing what each method and tactic is capable of and how they do it,
