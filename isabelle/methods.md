@@ -34,6 +34,10 @@ While there is value in knowing what each method and tactic is capable of and ho
 often it may be faster, easier, and/or more complete to just _throw everything at the problem and see what sticks_.
 Isabelle provides a few such convenience commands.
 
+Note that these commands do not appear in finished proof documents,
+but only find and suggest valid Isabelle proofs.
+_Remove them after applying the solution._
+
 ### Try (almost) all the automated tools
 
 > Is there a trivial solution to my problem?
@@ -46,8 +50,12 @@ Examples:
 
 ```isabelle
 lemma "1 + 1 = 2" try0 (* Try this: by simp *)
-lemma "A ⊆ {x. P x} ⟹ ∀x∈A. P x" try0 (* Try this: by blast *)
+lemma "(∃y. ∀x. F x y ⟷ F x x) ⟶ ¬ (∀x. ∃y. ∀z. F z y ⟷ ¬ F z x)"
+  try0 (* Try this: by blast *)
 ```
+
+<!-- simpler example for blast:
+lemma "A ⊆ {x. P x} ⟹ ∀x∈A. P x" try0 (* Try this: by blast *) -->
 
 Note: This is very helpful for deciding which method may be best suited for a particular goal. <!-- However, this may quickly lead to over-optimizing -->
 
@@ -118,7 +126,7 @@ This is covered in the main tutorial "Programming and Proving in Isabelle/HOL".
 <!-- exercise 2.5 from prog-prove.pdf -->
 
 ```isabelle
-fun sum_upto::"nat ⇒ nat" where
+fun sum_upto :: "nat ⇒ nat" where
   "sum_upto 0 = 0"
 | "sum_upto (Suc n) = Suc n + sum_upto n"
 
@@ -132,6 +140,14 @@ next
   then show ?case try0 (* Try this: *) by simp
 qed
 ```
+
+## Automated Solvers
+
+<!-- ### The Simplifier
+
+#### The Splitter
+
+## Single Step Tactics -->
 
 **_TODO_** induct/induction
 
