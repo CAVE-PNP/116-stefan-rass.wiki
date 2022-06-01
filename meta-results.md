@@ -80,24 +80,6 @@ is an example of an oracle $`A`$ for which $`B^A \sim C^A`$ holds.
 A _negative relativization_ of a statement $`B \sim C`$
 is an example of an oracle $`A`$ for which $`B^A ≁ B^A`$ ($`¬(B^A \sim C^A)`$) holds.
 
-#### Remark (Stefan)
-
-as it stands, I would agree with all that you noted; perhaps adding only two thoughts:
-first: the concept of an oracle TM is rarely defined to the final extent of rigor, since several aspects go unexplained in most
-instances where oracles are used: for example, does the space on the oracle tape count or does it not count towards the overall space
-complexity? Does the time that I need to write the query on the oracle tape add to the running time of the TM? Can the oracle take
-queries that are exponentially long (it can, if the time for writing the query is not counted). Do I write the query on a separate tape
-or could I also "mark" a region on any tape and declare this region as the query to the oracle? The first method would practically be a
-"call by value", whereas the second method would model a "call by reference" in real life programming languages.
-
-Second, and more personally, I believe that reasoning under relativization is the same as adding one more axiom to the underlying
-maths (speaking computer-science vocabulary, I would add one more instruction to my assembly in the machine that I consider).
-Formally, we have worked on showing that by adding certain instructions to the machine model, we end up contradicting
-well known (and proven as correct) facts, since the resulting machines are instantly more powerful than the original ones. Thus,
-what is true without the oracle can be wrong with the oracle, say, the halting problem could even become solvable.
-More formally, we used the forcing technique (unpublished work) to prove this - something that I will share with you along the lines
-of looking into independence proofs (the third category that yet went without a paper selected, as they were all wrong :-))
-
 #### Relevance in Complexity Theory
 
 Relativization can be used to determine if certain proof techniques
