@@ -51,7 +51,7 @@
   - `.` (= `by this`) solves the goal if the assumptions (applied in order) already match it
   - `sorry` skips the proof entirely (oracle `skip_proof`)
 
-<!-- 
+<!--
 TODO
 - sos, see https://lawrencecpaulson.github.io/2022/05/04/baby-examples.html
 -->
@@ -171,11 +171,64 @@ qed
 
 ## Automated Solvers
 
-<!-- ### The Simplifier
+### The Simplifier
 
-#### The Splitter
+The simplifier `simp` repeatedly rewrites terms with _simplification_ rules
+("definitional rewrite rules"),
+until either the goal has been proven or no more rules apply.
+Simplification rules are generally equivalences of the form `A ≡ B`;
+given this rule, all instances of `A` will unconditionally replaced by `B`.
+The simplifier can also work with conditional rules of the form `P ⟹ A ≡ B`,
+in which case `A` will only be replaced, if the simplifier can prove `P` (recursively).
 
-## Single Step Tactics -->
+Simplification will always only replace the left side of rules by the right side
+(for `A ≡ B`, replace `A` by `B`), to avoid looping.
+This means that for simplification rules,
+the left side should _always be simpler_ than the right side
+(note that simpler does not necessarily mean shorter).
+In particular, simplification rules should never include the left side as part of the right side;
+rules like `f x = g (f (g x))` will lead to `simp` looping whenever `f` is encountered.
+
+<!-- TODO find heading for this subsection -->
+
+By default, `simp` only uses predefined simplification rules and ones derived from the assumptions,
+but its behaviour can be modified on the spot using flags, for instance `by (simp add: some_rule)`.
+
+- `add:` use these additional rules for simplification
+- `del:` do not use the following rules
+- `only:` use these and nothing else
+  <!-- - can be combined with other modifiers to exclude all default simp rules -->
+- `flip:` use these rules in reverse
+  - `flip: ‹A ≡ B›` is equivalent to `add: ‹B ≡ A› del: ‹A ≡ B›`
+- `split:` specifies splitter rules (`simp` version of case-distinctions)
+  - see for instance `if_split` orw `option.split`
+  - use `split!:` to mark a split as safe: after each split,
+    `safe` will be applied, effectively splitting the goal
+  - use `split del:` to remove split rules
+- `cong:` specifies congruence rules (how to prove `(f a b ...) = (f x y ...)`)
+  - useful for adding assumptions for arguments
+  - see for instance `thm HOL.all_cong`: when proving `(∀x. Q x ⟶ P x) = (∀x. Q x ⟶ P' x)`,
+    `P x = P' x` only needs to hold when `Q x` holds.
+    This allows the simplifier to use `Q x` when trying to prove `P x = P' x`
+  - use `cong del:` to remove congruence rules
+
+Arbitrary rules can also be marked as simplification rules globally
+by adding `[simp]` after their name (similar for `[split]` and `[cong]`).
+
+```isabelle
+lemma some_rule[simp]: "1 + 1 = 2" <proof>
+```
+
+Only mark rules as simplification rules if you _always_ want to apply them,
+as `simp` will blindly apply any matching rules. <!-- TODO find an example for this -->
+In most cases it is easier to remember to add a specific rule on the spot when it is needed,
+than to figure out why simp gets stuck when it is not relevant.
+
+<!-- #### Special Kinds of Simplification Rules -->
+
+<!-- #### The Splitter -->
+
+## Single Step Tactics
 
 **_TODO_** induct/induction
 
@@ -199,32 +252,6 @@ listed from ~weak to strong
 
 **_TODO_** unfold (acts on all subgoals)
 
-_simp_.
-Simplifies terms as much as possible using a set of predefined
-simplification rules. Will apply simplifications to both sides of equations
-until equality is reached, or no more rules are applicable.
-Lemmas/Theorems can be added to the list of simplifications by
-
-```isabelle
-lemma <name> [simp]: "<lemma>"
-
-```
-
-however care needs to be taken as `simp` will blindly apply matching rules,
-which can easily result in infinite loops.
-A far more robust option is to add or suppress rules for proofs as needed:
-
-```isabelle
-apply(simp add: <additional rule names>
-           del: <rules to suppress>)
-
-```
-
-Alternatively, `simp` can be instructed to only use a given set of rules
-with `simp only: <rules>`.
-
-Sources: `prog-prove.pdf`, `tutorial.pdf` chapter 3.1.4
-
 **_TODO_** auto (acts on all subgoals)
 
 ## More Tools
@@ -239,7 +266,8 @@ The proof language <!-- TODO has this language a name? --> is a step further tow
 that a human may take ("proof scripts at a level of detail comparable to human exposition").
 In it, it is not necessary to reference local facts directly (everything in the local context is available (?)), or specify methods used to proof an individual step (everything is `by auto2`).
 
-Example: Excerpt from `Auto2_HOL/HOL/Primes_Ex.thy` (re-proves results from `HOL/Computational_Algebra/Primes.thy` as a benchmark).
+Example: Excerpt from `Auto2_HOL/HOL/Primes_Ex.thy`
+(re-proves results from `HOL/Computational_Algebra/Primes.thy` as a benchmark).
 
 ```isabelle
 (* from Auto2_HOL/HOL/Primes_Ex.thy *)
@@ -272,7 +300,8 @@ In the examples there is a significant amount of "setup" work;
 marking lemmas for use in `auto2` and specifying the necessary conditions therefore
 (these are similar but apparently not equal to the existing `simp, intro, ...` tags in Isabelle).
 In addition, it is currently not possible (?) to incorporate Isar and the `auto2` proof language as subproofs in each other.
-These two properties seem to entail that projects can be developed either mainly with or mainly without `auto2`.
+These two properties seem to entail that projects can be developed either mainly with or mainly without `auto2`
+(and not just using `by auto2` as addition to other tools).
 
 Auto2 is included in the AFP. To use it, import `Auto2_HOL.Auto2_Main`.
 
