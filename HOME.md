@@ -193,14 +193,42 @@ As this limited the definition's flexibility and the feasibility
 to construct higher-level results in complexity theory,
 we changed the definition to account for the shortcomings.
 Two main conceptual changes were made:
-(1) To simplify proofs and definitions, this iteration was defined as
-a record over a _finite type_ of symbols.
-(2) Following the approach of Xu et al., <!-- `Universal_Turing_Machine` -->
-we removed assumptions and instead encoded them in the TM-related definitions.
-For instance, to enforce that execution stops on a final state,
-the validity assumptions previously included that for final states,
-the _next state_ (determined from the transition function) is identical to the previous state.
-The new version dropped this assumption and redefined the `step` function
-to force this behavior on final states.
+
+- To simplify proofs and definitions,this iteration was defined as
+  a record over a _finite type_ of symbols,
+  replacing the alphabet (set of valid symbols).
+  - We suspected that alphabets would not often change when constructing TMs,
+    and that Isabelle's type system would be strong enough
+    to handle instances where they would.
+    - The speed-up theorem later provided a counter-example.
+  - Note that we did not apply this change to the set of states for two reasons:
+    - While modifications to alphabets remained mostly simple,
+      the set of valid states would have to change frequently,
+      for instance every time TMs are combined.
+    - Showing states to be valid in proofs had previously been
+      mostly trivial and non-obstructive,
+      meaning this change would not yield much benefit.
+- Following the approach of Xu et al., <!-- `Universal_Turing_Machine` -->
+  we removed assumptions and instead encoded them in the TM-related definitions.
+  For instance, to enforce that execution stops on a final state,
+  the validity assumptions previously included that for final states,
+  the _next state_ (determined from the transition function) is identical to the previous state.
+  The new version dropped this assumption and redefined the `step` function
+  to force this behavior on final states.
+
 These changes significantly improved usability of the definitions and allowed
 to prove properties that were previously deemed unfeasible.
+
+<!-- https://gitlab.aau.at/cave-pnp/116-stefan-rass/-/commit/140cd94797fd82ecccfa0085336efc06c17884e8 -->
+
+The approach of defining states and symbols as finite types,
+while resulting in more streamlined lemmas, turned out not to be sufficient
+to express the _deterministic linear time speed-up theorem_
+("speed-up theorem", see e.g. [Hopcroft Thm. 12.3, p290ff]).
+As its proof constructs a TM with an alphabet whose size depends
+on the arbitrary speed-up factor $`c`$,
+its definition would require the use of dependent types,
+which are not available in Isabelle.
+As the speed-up theorem is a critical dependency for the constructions
+used in the paper (especially the THT),
+we ultimately settled for defining the alphabet as set.
