@@ -5,7 +5,7 @@ Title: On the Existence of Weak One-Way Functions
 
 The paper is available as preprint [arxiv:1609.01575](https://arxiv.org/abs/1609.01575).
 Currently, the discussion addresses [version 3](https://arxiv.org/abs/1609.01575v3) (2017),
-the most recent one during the time working on it (Dec 2020 - Apr 2022).
+the most recent one during the time working on it (Dec 2020 - Aug 2022).
 
 ## Contents
 
@@ -22,24 +22,20 @@ the most recent one during the time working on it (Dec 2020 - Apr 2022).
 
 ### Summary
 
-<!-- markdownlint-disable MD037 -->
-
 The paper establishes the existence of weak one way functions by mapping bits to sets of words
-that either almost certainly\* contain a word of the constructed language $`L_0`$ (for 1-bits)
-or almost certainly\* do not (for 0-bits).
+that either almost certainly¹ contain a word of the constructed language $`L_0`$ (for 1-bits)
+or almost certainly¹ do not (for 0-bits).
 $`L_0`$ is constructed to have a given time complexity to ensure the "other-way" difficulty.
 To evaluate the function quicker than deciding $`L_0`$,
-the _threshold_ property of the mapped sets is used to achieve the desired properties\*,
+the _threshold_ property of the mapped sets is used to achieve the desired properties¹,
 by sampling from sets that are constructed in such a way
-that the fixed size of the output-sets is above or below the threshold\*\*.
+that the fixed size of the output-sets is above or below the threshold².
 The existence of OWFs implies $`P \ne NP`$.
 
-<!-- markdownlint-enable MD037 -->
+¹ the probability of the mapped sets containing a word of $`L_0`$
+asymptotically tends to 1 and 0 as the set size tends to infinity².
 
-\* the probability of the mapped sets containing a word of $`L_0`$
-asymptotically tends to 1 and 0\*\* as the set size tends to infinity.
-
-\*\* for input bits 1 and 0, resp.
+² for input bits 1 and 0, resp.
 
 ### Structure
 
@@ -93,11 +89,11 @@ This causes the Gödel number of words in `SQ` to be the encoded natural number,
 which in turn causes the density of `SQ` to be equal to the discrete square root
 ($`dens_{SQ}(x) = \lfloor \sqrt{x} \rfloor`$).
 
-<!-- https://gitlab.aau.at/cave-pnp/self/-/commit/768dbbc50a53af291b5934b3be94026d7c1fb284 -->
+<!-- https://gitlab.aau.at/cave-pnp/116-stefan-rass/-/commit/768dbbc50a53af291b5934b3be94026d7c1fb284 -->
 
 ### Adjacent Squares and Shared Prefixes
 
-The next result in the paper was Theorem 4.5 /deterministic time hierarchy theorem (THT)),
+The next result in the paper was Theorem 4.5 (deterministic time hierarchy theorem (THT)),
 which we chose to ignore for the time being due to its established status in complexity theory,
 and admit it (using `sorry`) as soon as we actually needed it in the implementation.
 Instead, Lemma 4.6 was selected as milestone,
@@ -117,7 +113,7 @@ resulting in a shorter-than-required shared prefix.
 We were still able to complete the proof for a modified square approximation
 that mitigated this issue.
 
-<!-- https://gitlab.aau.at/cave-pnp/self/-/commit/2d729f825a5e5be4cbbdba2087cb74e4cd33c422 -->
+<!-- https://gitlab.aau.at/cave-pnp/116-stefan-rass/-/commit/2d729f825a5e5be4cbbdba2087cb74e4cd33c422 -->
 
 ### Complexity Theory and Foundations
 
@@ -173,7 +169,7 @@ Combined with the unary encoding used throughout the library,
 this lead to severe doubts that the UTM
 and most other results would be of use for our project.
 
-<!-- https://gitlab.aau.at/cave-pnp/self/-/commit/214cdf14695ce02dec2a03d95bfb4bb5c021b48a -->
+<!-- https://gitlab.aau.at/cave-pnp/116-stefan-rass/-/commit/214cdf14695ce02dec2a03d95bfb4bb5c021b48a -->
 
 #### A Theory of Turing Machines
 
@@ -191,7 +187,7 @@ as proving that symbols on the tape are _valid_ (members of the TM's set of stat
 was frequently required and introduced a significant amount of additional complexity,
 even to otherwise trivial propositions.
 
-<!-- https://gitlab.aau.at/cave-pnp/self/-/commit/e25cd75b0d888d6f733275f950154651fd55bc32 -->
+<!-- https://gitlab.aau.at/cave-pnp/116-stefan-rass/-/commit/e25cd75b0d888d6f733275f950154651fd55bc32 -->
 
 As this limited the definition's flexibility and the feasibility
 to construct higher-level results in complexity theory,
