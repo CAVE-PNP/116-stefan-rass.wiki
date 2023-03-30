@@ -118,7 +118,7 @@ that mitigated this issue.
 ### Complexity Theory and Foundations
 
 The next steps, including the somewhat involved encoding of TMs detailed in ch. 4.2,
-required an formal implementation of Turing Machines (TM).
+required an formal implementation of Turing Machines (TMs).
 
 #### Selecting a TM framework
 
@@ -171,11 +171,15 @@ and most other results would be of use for our project.
 
 <!-- https://gitlab.aau.at/cave-pnp/116-stefan-rass/-/commit/214cdf14695ce02dec2a03d95bfb4bb5c021b48a -->
 
-#### A Theory of Turing Machines
-
-This sparked efforts to create a framework that was more suited for our requirements.
+This sparked efforts to move away from `Universal_Turing_Machine`.
+At the time, there were no TM frameworks that suited our requirements,
+so we opted to build our own.
 In particular we need multi-tape TMs over arbitrary (finite) alphabets
 and an injective encoding into binary strings.
+
+_Note: the legacy development based on `Universal_Turing_Machine` is maintained in [`legacy/v1-utm`](https://gitlab.aau.at/cave-pnp/116-stefan-rass/-/tree/legacy/v1-utm)._
+
+#### A Theory of Turing Machines
 
 We initially defined TMs as records over arbitrary types of states and symbols.
 The record corresponds to the typical TM definition as tuples.
@@ -232,3 +236,45 @@ which are not available in Isabelle.
 As the speed-up theorem is a critical dependency for the constructions
 used in the paper (especially the THT),
 we ultimately settled for defining the alphabet as set.
+
+<!-- https://gitlab.aau.at/cave-pnp/116-stefan-rass/-/commit/7ef84616b6269a34465001427a971c6b2577482d -->
+
+We adapted our existing theories to work with the new definition,
+and in the process discovered a flaw with our TM encoding.
+The encoding should be injective, but this was not possible with our definition,
+because as the types of states and symbols can be infinite,
+the range of the transition function(s) can be as well.
+This in turn causes TMs to have an infinite amount of "variants" 
+that all have the same encoding, but are not "equal" 
+as far as Isabelle's `=` (`HOL.eq`, equivalent to `Pure.eq` in HOL) is concerned.
+To mitigate, we added the additional requirement to our definition of valid TMs,
+that fixes the behavior of the transition function (next_state, next_write, next_move)
+in the "undefined" range (for non-well-formed/invalid input values),
+which fixed our problem, as Isabelle/HOL assumes function extensionability (`thm HOL.ext`).
+However, as the additional requirements made further constructions
+quite cumbersome,
+we extracted this change to `TM_Encoding.thy`, where it was needed,
+and only use it as an adapter, in cases where injectivity matters.
+
+<!-- https://gitlab.aau.at/cave-pnp/116-stefan-rass/-/commit/5f48242343a41f4fafab72ac222c14339288d99d -->
+<!-- see also https://gitlab.aau.at/cave-pnp/116-stefan-rass/-/commit/0f51c46bf9dc60343baac9cadfd5bbaf40c331e9 -->
+<!-- see also https://gitlab.aau.at/cave-pnp/116-stefan-rass/-/commit/167a2023031714d625142b69a13cbf746759cb9e -->
+
+Towards constructing a universal TM, we tried imitating the compositional
+approach that authors of other TM formalizations
+had successfully employed before us.
+Especially the architecture used in the _Coq Library of Undecidability Proofs_
+struck us as feasible for the task of building complex TMs.
+
+<!-- https://gitlab.aau.at/cave-pnp/116-stefan-rass/-/commit/8008cf8b8093da6d1418451863d5a4b2af4683ee -->
+
+_Note: the development based on our TM implementation is maintained in [`legacy/v2-mtm`](https://gitlab.aau.at/cave-pnp/116-stefan-rass/-/tree/legacy/v2-our-impl)._
+
+#### `Cook_Levin`
+
+Given the slow progress on and tedious nature of building a complete TM framework,
+we saw the release of the formalization of `Cook_Levin` on the AFP <!-- https://www.isa-afp.org/entries/Cook_Levin.html -->
+as an opportunity to take a shortcut.
+As the session's goal lemma shares a great part of its prerequisites with our own,
+we opted to evaluate its framework for our project
+as an alternative to the one we developed.
