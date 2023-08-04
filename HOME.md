@@ -23,16 +23,16 @@ the most recent one during the time working on it (Dec 2020 - Aug 2022).
 ### Summary
 
 The paper establishes the existence of weak one way functions by mapping bits to sets of words
-that either almost certainly¹ contain a word of the constructed language $`L_0`$ (for 1-bits)
+that either almost certainly¹ contain a word of the constructed language $L_0$ (for 1-bits)
 or almost certainly¹ do not (for 0-bits).
-$`L_0`$ is constructed to have a given time complexity to ensure the "other-way" difficulty.
-To evaluate the function quicker than deciding $`L_0`$,
+$L_0$ is constructed to have a given time complexity to ensure the "other-way" difficulty.
+To evaluate the function quicker than deciding $L_0$,
 the _threshold_ property of the mapped sets is used to achieve the desired properties¹,
 by sampling from sets that are constructed in such a way
 that the fixed size of the output-sets is above or below the threshold².
-The existence of OWFs implies $`P \ne NP`$.
+The existence of OWFs implies $P \ne NP$.
 
-¹ the probability of the mapped sets containing a word of $`L_0`$
+¹ the probability of the mapped sets containing a word of $L_0$
 asymptotically tends to 1 and 0 as the set size tends to infinity².
 
 ² for input bits 1 and 0, resp.
@@ -42,7 +42,7 @@ asymptotically tends to 1 and 0 as the set size tends to infinity².
 Sections 1 to 3 give an overview of the paper, introduce definitions
 and pose the main theorem (Thm. 2.4: Weak OWFs exist).
 Section 4 is the proof of the main theorem, and section 5 discusses implications
-(Cor. 5.1: $`P \ne NP`$) and possible threats to validity.
+(Cor. 5.1: $P \ne NP$) and possible threats to validity.
 
 ## Formalization
 
@@ -57,15 +57,15 @@ either spelling mistakes ("typos") or misunderstandings.
 
 ### Gödel Numbering, Density Functions and the Language of Squares
 
-The first milestone in formalizing the paper were Lemmas 4.1 ($`dens_L(x) \le x`$)
-and 4.2 ($`dens_{SQ}(x) \in \Theta(\sqrt{x})`$).
+The first milestone in formalizing the paper were Lemmas 4.1 ($dens_L(x) \le x$)
+and 4.2 ($dens_{SQ}(x) \in \Theta(\sqrt{x})$).
 
 Proving these required modeling the concepts needed to express them. These include:
 
 - formal _languages_ and _words_
-- $`gn(w)`$, the Gödel numbering function and its required properties
-- $`dens_L(x)`$, the Language density function
-- $`SQ`$, the language of non-zero integer squares
+- $gn(w)$, the Gödel numbering function and its required properties
+- $dens_L(x)$, the Language density function
+- $SQ$, the language of non-zero integer squares
 
 The initial definition of _words_ and the _Gödel numbering function_ `gn` proved non-trivial.
 The first approach was to model words as lists of boolean values
@@ -87,9 +87,9 @@ which is always present in the old encoding,
 as zero and any binary strings that have leading zeroes are not included.
 This causes the Gödel number of words in `SQ` to be the encoded natural number,
 which in turn causes the density of `SQ` to be equal to the discrete square root
-($`dens_{SQ}(x) = \lfloor \sqrt{x} \rfloor`$).
+($dens_{SQ}(x) = \lfloor \sqrt{x} \rfloor$).
 
-<!-- https://gitlab.aau.at/cave-pnp/116-stefan-rass/-/commit/768dbbc50a53af291b5934b3be94026d7c1fb284 -->
+<!-- https://github.com/CAVE-PNP/116-stefan-rass/commit/768dbbc50a53af291b5934b3be94026d7c1fb284 -->
 
 ### Adjacent Squares and Shared Prefixes
 
@@ -101,19 +101,19 @@ which requires defining basic terms in complexity theory, up to `DTIME`.
 To finish the parts directly related to `SQ`
 and to avoid directly referencing TMs before the prerequisites were proven,
 we first looked into the internals of Lemma 4.6,
-specifically proving that the '"square approximation" $`w'`$
-will eventually have an identical lot of $`⌈\text{log }ℓ⌉`$ most significant bits'.
+specifically proving that the '"square approximation" $w'$
+will eventually have an identical lot of $⌈\text{log }ℓ⌉$ most significant bits'.
 For this we first proved the stated inequalities.
 
 While trying to prove this "shared prefix", we discovered a flaw in the proof;
-The square approximation was constructed as $`w' := ⌈ \sqrt w ⌉ ^ 2`$,
+The square approximation was constructed as $w' := ⌈ \sqrt w ⌉ ^ 2$,
 which for some values crosses a power of two
 resulting in a shorter-than-required shared prefix.
 (for instance `w = 63 = 0b0111111, w' = 64 = 0b1000000`)
 We were still able to complete the proof for a modified square approximation
 that mitigated this issue.
 
-<!-- https://gitlab.aau.at/cave-pnp/116-stefan-rass/-/commit/2d729f825a5e5be4cbbdba2087cb74e4cd33c422 -->
+<!-- https://github.com/CAVE-PNP/116-stefan-rass/commit/2d729f825a5e5be4cbbdba2087cb74e4cd33c422 -->
 
 ### Complexity Theory and Foundations
 
@@ -130,7 +130,7 @@ we initially chose the existing Isabelle session (~library) `Universal_Turing_Ma
 [code in the AFP](https://foss.heptapod.net/isa-afp/afp-devel/-/tree/branch/default/thys/Universal_Turing_Machine)).
 A severe limitation of `Universal_Turing_Machine` is its focus on pure computation theory;
 The authors construct and verify a universal TM (UTM),
-but only consider single-tape TMs over the alphabet $`\{\texttt{\#}, 1\}`$ ("blank", "occupied"),
+but only consider single-tape TMs over the alphabet $\{\texttt{\#}, 1\}$ ("blank", "occupied"),
 and no time measure is defined.
 Some famous theorems in complexity theory utilize additional tapes and extended alphabets,
 for instance the (deterministic) linear time speed-up theorem (Thm. 12.3 in Hopcroft)
@@ -169,7 +169,7 @@ Combined with the unary encoding used throughout the library,
 this lead to severe doubts that the UTM
 and most other results would be of use for our project.
 
-<!-- https://gitlab.aau.at/cave-pnp/116-stefan-rass/-/commit/214cdf14695ce02dec2a03d95bfb4bb5c021b48a -->
+<!-- https://github.com/CAVE-PNP/116-stefan-rass/commit/214cdf14695ce02dec2a03d95bfb4bb5c021b48a -->
 
 This sparked efforts to move away from `Universal_Turing_Machine`.
 At the time, there were no TM frameworks that suited our requirements,
@@ -177,7 +177,7 @@ so we opted to build our own.
 In particular we need multi-tape TMs over arbitrary (finite) alphabets
 and an injective encoding into binary strings.
 
-_Note: the legacy development based on `Universal_Turing_Machine` is maintained in [`legacy/v1-utm`](https://gitlab.aau.at/cave-pnp/116-stefan-rass/-/tree/legacy/v1-utm)._
+_Note: the legacy development based on `Universal_Turing_Machine` is maintained in [`legacy/v1-utm`](https://github.com/CAVE-PNP/116-stefan-rass/tree/legacy/v1-utm)._
 
 #### A Theory of Turing Machines
 
@@ -191,7 +191,7 @@ as proving that symbols on the tape are _valid_ (members of the TM's set of stat
 was frequently required and introduced a significant amount of additional complexity,
 even to otherwise trivial propositions.
 
-<!-- https://gitlab.aau.at/cave-pnp/116-stefan-rass/-/commit/e25cd75b0d888d6f733275f950154651fd55bc32 -->
+<!-- https://github.com/CAVE-PNP/116-stefan-rass/commit/e25cd75b0d888d6f733275f950154651fd55bc32 -->
 
 As this limited the definition's flexibility and the feasibility
 to construct higher-level results in complexity theory,
@@ -223,21 +223,21 @@ Two main conceptual changes were made:
 These changes significantly improved usability of the definitions and allowed
 to prove properties that were previously deemed unfeasible.
 
-<!-- https://gitlab.aau.at/cave-pnp/116-stefan-rass/-/commit/140cd94797fd82ecccfa0085336efc06c17884e8 -->
+<!-- https://github.com/CAVE-PNP/116-stefan-rass/commit/140cd94797fd82ecccfa0085336efc06c17884e8 -->
 
 The approach of defining states and symbols as finite types,
 while resulting in more streamlined lemmas, turned out not to be sufficient
 to express the _deterministic linear time speed-up theorem_
 ("speed-up theorem", see e.g. [Hopcroft Thm. 12.3, p290ff]).
 As its proof constructs a TM with an alphabet whose size depends
-on the arbitrary speed-up factor $`c`$,
+on the arbitrary speed-up factor $c$,
 its definition would require the use of dependent types,
 which are not available in Isabelle.
 As the speed-up theorem is a critical dependency for the constructions
 used in the paper (especially the THT),
 we ultimately settled for defining the alphabet as set.
 
-<!-- https://gitlab.aau.at/cave-pnp/116-stefan-rass/-/commit/7ef84616b6269a34465001427a971c6b2577482d -->
+<!-- https://github.com/CAVE-PNP/116-stefan-rass/commit/7ef84616b6269a34465001427a971c6b2577482d -->
 
 We adapted our existing theories to work with the new definition,
 and in the process discovered a flaw with our TM encoding.
@@ -256,9 +256,9 @@ quite cumbersome,
 we extracted this change to `TM_Encoding.thy`, where it was needed,
 and only use it as an adapter, in cases where injectivity matters.
 
-<!-- https://gitlab.aau.at/cave-pnp/116-stefan-rass/-/commit/5f48242343a41f4fafab72ac222c14339288d99d -->
-<!-- see also https://gitlab.aau.at/cave-pnp/116-stefan-rass/-/commit/0f51c46bf9dc60343baac9cadfd5bbaf40c331e9 -->
-<!-- see also https://gitlab.aau.at/cave-pnp/116-stefan-rass/-/commit/167a2023031714d625142b69a13cbf746759cb9e -->
+<!-- https://github.com/CAVE-PNP/116-stefan-rass/commit/5f48242343a41f4fafab72ac222c14339288d99d -->
+<!-- see also https://github.com/CAVE-PNP/116-stefan-rass/commit/0f51c46bf9dc60343baac9cadfd5bbaf40c331e9 -->
+<!-- see also https://github.com/CAVE-PNP/116-stefan-rass/commit/167a2023031714d625142b69a13cbf746759cb9e -->
 
 Towards constructing a universal TM, we tried imitating the compositional
 approach that authors of other TM formalizations
@@ -266,9 +266,9 @@ had successfully employed before us.
 Especially the architecture used in the _Coq Library of Undecidability Proofs_
 struck us as feasible for the task of building complex TMs.
 
-<!-- https://gitlab.aau.at/cave-pnp/116-stefan-rass/-/commit/8008cf8b8093da6d1418451863d5a4b2af4683ee -->
+<!-- https://github.com/CAVE-PNP/116-stefan-rass/commit/8008cf8b8093da6d1418451863d5a4b2af4683ee -->
 
-_Note: the development based on our TM implementation is maintained in [`legacy/v2-mtm`](https://gitlab.aau.at/cave-pnp/116-stefan-rass/-/tree/legacy/v2-our-impl)._
+_Note: the development based on our TM implementation is maintained in [`legacy/v2-our-impl`](https://github.com/CAVE-PNP/116-stefan-rass/tree/legacy/v2-our-impl)._
 
 #### `Cook_Levin`
 

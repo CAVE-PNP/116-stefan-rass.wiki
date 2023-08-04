@@ -2,12 +2,21 @@
 
 ## Contents
 
+- [Notes](#notes)
 - [Aspects/Questions](#aspectsquestions)
+  - [Low-Level Concepts](#low-level-concepts)
   - [Modelling Higher-Level Concepts](#modelling-higher-level-concepts)
-  - [States](#states)
+  - [States/Transition](#statestransition)
   - [Tapes](#tapes)
   - [Naming](#naming)
+- [Definition Dependencies](#definition-dependencies)
 - [Existing (Formal) TM Definitions](#existing-formal-tm-definitions)
+
+## Notes
+
+Many of these considerations may seem unnecessary at first glance,
+or when considering classical computability/complexity theory.
+However
 
 ## Aspects/Questions
 
@@ -20,46 +29,54 @@
       but with extensibility for other common aspects in mind
 - Is space-complexity relevant?
   - Probably not, see previous item
-- How to (explicitly) encode TMs as (binary?) strings?
-  - Highly relevant for the universal TM (since it needs to support arbitrary alphabets)
-  - Should encode alphabet and number of tapes explicitly
+
+### Low-Level Concepts
+
+#### Alphabet
 
 ### Modelling Higher-Level Concepts
 
 - Languages
   - What is a language?
+    - Note: this may seem unnecessary when considering classical complexity theory,
+      where a language is just a set
     - Proposal 1: a set of words ("language") and a set of symbols ("alphabet")
       - the words of the language must contain exclusively symbols from the alphabet
       - avoids the ambiguity in questions like:  
-        "is the word "2" contained in the complement of $`{w. w = 1^n}`$?"
+        "is the word "2" contained in the complement of ${w. w = 1^n}$?"
       - the alphabet could be modelled as type,
         but the set-approach grants more flexibility
-  - Deciding languages ("The TM $`M`$ decides the language $`L`$, iff ...")
+  - Deciding languages ("The TM $M$ decides the language $L$, iff ...")
     - Proposal 1: _accepting states_ as subset of final states;
       a TM accepts an input word, iff it terminates in an accepting state.
   - Is the blank symbol of a TM an admissible symbol in input words?
     - Proposal 1: No, since otherwise, TMs can never know how long a word is.
+- How to (explicitly) encode TMs as (binary?) strings?
+  - Highly relevant for the universal TM (since it needs to support arbitrary alphabets)
+  - Should encode alphabet and number of tapes explicitly
 - Realization/Computation of functions
-  ("The TM $`M`$ computes the function $`f`$, iff ...")
+  ("The TM $M$ computes the function $f$, iff ...")
   - necessary for reductions
 - Composition of TMs
   - combine TMs with different alphabets
-    - use union?
+    - Proposal 1: use union
+      - TODO assessment
+    - Proposal 2: only define composition for TMs with matching alphabets
   - combine TMs with different numbers of tapes
   - use output of one TM as input for another
     - TM program may assume that all tapes are empty;
       need to reset after execution of first TM?
     - Proposal 1: "stack" tapes
-      - for TMs $`M_1, M_2`$ with $`k_1, k_2`$ tapes resp.
-      - construct $`M`$ with $`k := k_1 + k_2 + 1`$ tapes
-      - execute $`M_1`$ on tapes $`1..k_1`$  
-        using $`M`$'s input-tape as input-tape for $`M_1`$,  
-        and tape $`k_1 + 1`$ as output-tape for $`M_1`$  
-        (until $`M_1`$ terminates)
-      - execute $`M_2`$ on tapes $`k_1 + 2..k`$  
-        using tape $`k_1 + 1`$ as input-tape for $`M_2`$,  
-        and $`M`$'s output-tape as output-tape for $`M_2`$  
-        (until $`M_2`$ terminates, at which point $`M`$ terminates)
+      - for TMs $M_1, M_2$ with $k_1, k_2$ tapes resp.
+      - construct $M$ with $k := k_1 + k_2 + 1$ tapes
+      - execute $M_1$ on tapes $1..k_1$  
+        using $M$'s input-tape as input-tape for $M_1$,  
+        and tape $k_1 + 1$ as output-tape for $M_1$  
+        (until $M_1$ terminates)
+      - execute $M_2$ on tapes $k_1 + 2..k$  
+        using tape $k_1 + 1$ as input-tape for $M_2$,  
+        and $M$'s output-tape as output-tape for $M_2$  
+        (until $M_2$ terminates, at which point $M$ terminates)
     - Proposal 2: add "cleaner" TM in between TMs
       - probably more effort/harder to work with than (1)
       - would require extra measures to guarantee clean tapes
@@ -67,15 +84,16 @@
         - introduce 2 extra tapes to "mask" tape usage in both directions
           - is this even possible?
 
-### States
+### States/Transition
 
 - How to model final states?
   - In terms of the states
     - as subset of all possible states
-  - In terms of transition function $`δ`$
+  - In terms of transition function $δ$
     - Proposal 1: required to result in `Nop` (no operation) for final states
     - Proposal 2: only defined for non-final states
-    - Proposal 3: `step`-function only considers $`δ`$ for non-final states
+    - Proposal 3: `step`-function only considers $δ$ for non-final states
+- How to model the transition function?
 
 ### Tapes
 
@@ -87,8 +105,11 @@
       - simulate a k-tape off-line TM trivially on a k+1-tape TM
     - for TMs with output-tapes:
       - how is the "output" of a normal TM defined?
-        - Proposal 1: The content of tape $`k`$ when the TM terminates
-  - Do the "extra" tapes count in terms of $`k`$ (tape_count)?
+        - Proposal 1: The content of tape $k$ when the TM terminates
+          - should blanks be trimmed?
+  - Do the "extra" tapes count in terms of $k$ (tape_count)?
+    - largely inconsequential (constant increase of $k$)
+      - only relevant for distinguishing single/multi-tape TMs
 
 ### Naming
 
@@ -96,13 +117,19 @@
   - the _main_ notion is the one that is expected to be used most frequently
     in theories that _use_ TMs (i.e. related to complexity theory)
 
+## Definition Dependencies
+
+- Universal TM
+  - highly dependent on the encoding of TMs as strings
+  - especially if the UTM needs to simulate
+
 ## Existing (Formal) TM Definitions
 
 - `AlgoKomp`: **Deterministic _k_-tape-TM**  
   from the [lecture slides of Algorithmen und Komplexitätstheorie](https://gitlab.aau.at/teamtewi/alk/-/raw/master/VO/AuK_WS2019_05.pdf#page=4)
   held at the AAU
   - see Defs. 5.1ff
-  - has extra input and output tapes (do not count for $`k`$)
+  - has extra input and output tapes (do not count for $k$)
   - transition function only defined for non-final states
   - built with complexity theory in mind
     - may lack desirable properties for required computability results
@@ -136,8 +163,8 @@
 - `CoqTM` from the _Coq Library of Undecidability Proofs_
   - see the published paper [Verified Programming of Turing Machines in Coq](https://www.ps.uni-saarland.de/Publications/documents/ForsterEtAl_2019_VerifiedTMs.pdf) and the [bachelor's thesis with the same title](https://www.ps.uni-saarland.de/~wuttke/bachelor/downloads/thesis.pdf)
   - fully modelled in Coq, allows reasoning about time and space requirements
-    - Complexity theoretic lemmas seem to prefer the _weak call-by-value lambda calculus_ $`L`$ as model of computation.
-      $`L`$ and TMs are shown to simulate each other with polynomial overload.
+    - Complexity theoretic lemmas seem to prefer the _weak call-by-value lambda calculus_ $L$ as model of computation.
+      $L$ and TMs are shown to simulate each other with polynomial overload.
       - see [THT](https://github.com/uds-psl/coq-library-complexity/blob/coq-8.12/theories/HierarchyTheorem/TimeHierarchyTheorem.v#L132)
         and [space_bounds_time](https://github.com/uds-psl/coq-library-complexity/blob/coq-8.12/theories/Complexity/SpaceBoundsTime.v#L240)
         (~`space <= 25^time`)
